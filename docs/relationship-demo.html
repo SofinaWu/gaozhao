@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>高招关系看板 · 演示版</title>
+  <style>
+    :root{--paper:#f6f4ee;--ink:#25271f;--muted:#737568;--line:#dddcd2;--accent:#ea571b;--soft:#fbefe6;--white:#fffef9;--green:#52715a;--radius:15px;--font:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.55 var(--font)}button,input{font:inherit}button{color:inherit}button,a,input{-webkit-tap-highlight-color:transparent}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:4px}button:disabled{cursor:default}.app{max-width:1370px;margin:auto;padding:35px 44px 24px}.masthead{display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid var(--line);padding-bottom:20px}.brand{display:flex;align-items:center;gap:12px}.brand-mark{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--accent);border-radius:50%;color:var(--accent);font-size:23px;line-height:1}.masthead h1{margin:0;font-size:18px;letter-spacing:.02em;font-weight:650}.snapshot{text-align:right;color:var(--muted);font-size:11px;letter-spacing:.06em}.snapshot strong{display:block;color:var(--ink);font-size:14px;font-weight:550;letter-spacing:.04em}.intro{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;margin:35px 0 25px}.eyebrow{color:var(--accent);font-size:10px;letter-spacing:.17em;font-weight:700;margin-bottom:9px}.intro h2{font-size:36px;font-weight:500;letter-spacing:-.035em;line-height:1.25;margin:0}.intro h2 em{font-style:normal;color:var(--accent)}.intro p{color:var(--muted);margin:14px 0 0;max-width:580px;font-size:13px}.intro-note{max-width:265px;border-left:1px solid var(--line);padding-left:20px;color:var(--muted);font-size:12px;flex-shrink:0}.intro-note strong{font-size:13px;color:var(--ink);display:block;font-weight:550;margin-bottom:4px}.notice{display:flex;align-items:center;gap:8px;font-size:12px;color:#9e401c;background:var(--soft);padding:9px 13px;border-radius:7px;margin:0 0 19px}.notice-dot{width:5px;height:5px;border-radius:50%;background:var(--accent);flex:none}.stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--white);margin-bottom:28px}.stat{padding:18px 20px;position:relative}.stat+.stat:before{position:absolute;left:0;top:20px;bottom:20px;width:1px;content:"";background:var(--line)}.stat-label{color:var(--muted);font-size:12px;white-space:nowrap}.stat-value{font-size:34px;letter-spacing:-.06em;font-weight:500;line-height:1.25;margin-top:6px;font-variant-numeric:tabular-nums}.stat:nth-child(2) .stat-value,.stat:nth-child(3) .stat-value{color:var(--accent)}.stat-note{font-size:10px;color:var(--muted);margin-top:5px}.workspace{min-width:0}.workspace-top{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:12px}.workspace-title{font-size:13px;font-weight:650;white-space:nowrap}.workspace-title span{font-size:11px;font-weight:400;color:var(--muted);margin-left:9px}.search-wrap{position:relative;width:230px;max-width:100%}.search-wrap svg{position:absolute;left:12px;top:11px;pointer-events:none;color:var(--muted)}#search{border:1px solid var(--line);border-radius:7px;background:transparent;padding:8px 10px 8px 34px;width:100%;color:var(--ink);font-size:12px}#search::placeholder{color:var(--muted)}.tabs{display:flex;gap:5px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:thin;padding-bottom:9px;margin-bottom:20px;flex-shrink:0}.tab{border:0;background:transparent;border-radius:6px;padding:8px 12px;display:flex;gap:7px;align-items:center;white-space:nowrap;font-size:12px;color:var(--muted);flex-shrink:0}.tab:hover{background:#ecebe3}.tab[aria-selected=true]{background:var(--ink);color:var(--white)}.tab-count{font-size:10px;opacity:.7;font-variant-numeric:tabular-nums}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 13px}.panel-head h3{font-size:15px;font-weight:600;margin:0}.panel-head p{font-size:11px;color:var(--muted);margin:3px 0 0}.result-count{font-size:11px;color:var(--muted);white-space:nowrap}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.talent-card{display:flex;flex-direction:column;align-items:stretch;text-align:left;width:100%;min-width:0;padding:20px 20px 16px;border:1px solid var(--line);border-radius:var(--radius);background:var(--white);transition:transform .16s,border-color .16s,box-shadow .16s;position:relative}.talent-card:hover{transform:translateY(-2px);border-color:#b9b9aa;box-shadow:0 7px 18px #25271f08}.card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:13px}.identity{display:flex;align-items:center;gap:10px;min-width:0}.avatar{width:38px;height:38px;flex:none;border-radius:50%;background:#efeee6;color:#70735f;display:grid;place-items:center;font-size:12px;letter-spacing:.02em}.card-name{font-size:17px;font-weight:600;line-height:1.2}.card-company{font-size:11px;color:var(--muted);margin-top:4px}.card-arrow{font-size:19px;color:#a1a191;font-weight:300;margin-top:-4px}.card-role{font-size:12px;color:var(--ink);margin-bottom:12px;min-height:19px}.tags{display:flex;gap:5px;flex-wrap:wrap;min-height:22px;margin-bottom:15px}.tag{font-size:10px;padding:3px 7px;border-radius:4px;background:#efefe7;color:#696c5d;line-height:1.3}.tag.star{background:var(--soft);color:#b04b20}.tag.connector{background:#eaf0e8;color:var(--green)}.card-action{margin-top:auto;background:#f6f5ef;border-radius:7px;padding:10px 11px}.action-top{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:5px;font-size:10px;color:var(--muted)}.action-date{font-variant-numeric:tabular-nums}.action-date.due{color:#b34b23}.action-text{font-size:12px;line-height:1.55;min-height:37px}.card-bottom{margin-top:12px;font-size:10px;color:var(--muted);display:flex;justify-content:space-between;gap:6px}.card-bottom span:last-child{color:#9a9c90}.empty{display:none;text-align:center;padding:42px 20px;border:1px dashed var(--line);border-radius:var(--radius);color:var(--muted)}.empty p{margin:4px 0}.empty strong{font-weight:550;color:var(--ink)}.explain{display:flex;justify-content:space-between;align-items:center;gap:20px;margin:25px 0 0;padding:17px 0;border-top:1px solid var(--line);color:var(--muted);font-size:11px}.explain strong{color:var(--ink);font-weight:550}.flow{display:flex;align-items:center;gap:12px;white-space:nowrap}.flow span{color:var(--accent)}footer{display:flex;align-items:center;justify-content:space-between;gap:15px;font-size:10px;color:var(--muted);margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}.footer-right{white-space:nowrap;letter-spacing:.07em}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    dialog{border:1px solid var(--line);border-radius:18px;background:var(--paper);color:var(--ink);padding:0;width:min(660px,calc(100% - 28px));max-height:calc(100dvh - 40px);box-shadow:0 24px 100px #25271f30;overflow:auto}dialog::backdrop{background:#25271f75;backdrop-filter:blur(3px)}.dialog-inner{padding:27px 30px}.dialog-top{display:flex;align-items:center;justify-content:space-between;gap:15px}.dialog-kicker{font-size:11px;color:var(--accent);letter-spacing:.08em}.close-dialog{border:1px solid var(--line);border-radius:50%;background:var(--white);height:32px;width:32px;font-size:22px;line-height:1;display:grid;place-items:center}.dialog-title{font-size:30px;font-weight:500;letter-spacing:-.03em;margin:19px 0 2px}.dialog-subtitle{color:var(--muted);font-size:13px;margin:0 0 17px}.dialog-notice{font-size:11px;color:#9e401c;background:var(--soft);padding:9px 12px;border-radius:6px;margin:0 0 20px}.profile-fields{display:grid;grid-template-columns:1fr 1fr;gap:16px 25px;margin:0}.profile-fields>div{border-bottom:1px solid var(--line);padding-bottom:12px}.profile-fields dt{font-size:11px;color:var(--muted);margin-bottom:5px}.profile-fields dd{font-size:13px;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}.profile-fields .wide{grid-column:1/-1}.profile-fields .highlight dd{color:#b34b23}.field-preview{margin-top:20px;background:#eeede5;padding:14px 16px;border-radius:8px}.field-preview h4{margin:0 0 8px;font-size:11px;font-weight:550;color:var(--muted)}.field-preview pre{font-size:11px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;margin:0;color:#5f6557}.dialog-footnote{font-size:10px;color:var(--muted);margin:16px 0 0;line-height:1.7}
+    body.embed{overflow:hidden}body.embed .app{height:100dvh;max-width:none;min-height:0;padding:14px 18px 10px;display:flex;flex-direction:column;gap:10px;overflow:hidden}body.embed .masthead{padding-bottom:10px;gap:10px;flex:none}body.embed .masthead h1{font-size:17px}body.embed .brand-mark{width:28px;height:28px;font-size:19px}body.embed .snapshot{font-size:9px}body.embed .snapshot strong{font-size:12px}body.embed .intro,body.embed .explain{display:none}body.embed .notice{margin:0;padding:6px 10px;font-size:11px;flex:none}body.embed .stats{margin:0;flex:none}body.embed .stat{padding:10px 14px}body.embed .stat-value{font-size:27px;margin-top:1px}body.embed .stat-note{display:none}body.embed .stat+.stat:before{top:13px;bottom:13px}body.embed .workspace{flex:1;min-height:0;display:flex;flex-direction:column}body.embed .workspace-top{margin-bottom:8px;flex:none}body.embed .tabs{margin-bottom:10px;padding-bottom:6px}body.embed .tab{padding:6px 9px}body.embed .cards-scroll{min-height:0;flex:1;overflow:auto;overscroll-behavior:contain;padding:3px 3px 10px;scrollbar-width:thin}body.embed .panel-head{margin-bottom:10px}body.embed .panel-head h3{font-size:13px}body.embed .cards{gap:10px}body.embed .talent-card{padding:15px;border-radius:11px}body.embed .tags{margin-bottom:10px}body.embed .card-top{margin-bottom:9px}body.embed .card-role{margin-bottom:8px}body.embed .card-name{font-size:16px}body.embed .card-bottom{margin-top:9px}body.embed footer{margin:0;padding-top:7px;flex:none;font-size:9px}
+    @media(min-width:1200px){.cards{grid-template-columns:repeat(4,minmax(0,1fr))}.talent-card{padding:19px 17px 15px}}
+    @media(max-width:850px){.app{padding:25px}.intro h2{font-size:30px}.intro-note{display:none}.stats .stat{padding:16px 13px}.stat-value{font-size:30px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.explain{align-items:flex-start;flex-direction:column;gap:9px}.workspace-title span{display:none}}
+    @media(max-width:580px){.app{padding:18px 16px}.masthead{align-items:flex-start;gap:10px;padding-bottom:16px}.masthead h1{font-size:15px}.brand{gap:8px}.brand-mark{width:27px;height:27px;font-size:18px}.snapshot{font-size:9px}.snapshot strong{font-size:11px}.intro{margin:26px 0 20px}.intro h2{font-size:28px}.intro p{font-size:12px}.notice{font-size:11px;line-height:1.6}.stats{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:22px}.stats .stat{padding:12px 13px}.stat:nth-child(4):before{display:none}.stat:nth-child(n+4){border-top:1px solid var(--line)}.stat-label{font-size:11px}.stat-value{font-size:28px}.stat-note{font-size:9px}.workspace-top{gap:10px}.search-wrap{width:185px}.workspace-title{font-size:12px}.tabs{margin-bottom:15px;gap:2px}.tab{padding:7px 9px}.cards{gap:10px}.talent-card{padding:14px}.card-name{font-size:15px}.avatar{width:30px;height:30px;font-size:10px}.card-company{font-size:10px}.identity{gap:7px}.card-top{margin-bottom:9px}.card-role{font-size:11px}.card-bottom{flex-direction:column;gap:3px}.card-bottom span:last-child{display:none}.action-text{font-size:11px}.card-action{padding:9px}.action-top{align-items:flex-start;flex-direction:column;gap:2px}.tags{gap:4px}.tag{font-size:9px;padding:3px 5px}.panel-head{gap:8px}.panel-head p{font-size:10px}.result-count{font-size:10px}.explain{font-size:10px}.flow{gap:8px}footer{align-items:flex-start;font-size:9px}.footer-right{display:none}.dialog-inner{padding:20px}.dialog-title{font-size:25px}.profile-fields{gap:14px}.profile-fields dd{font-size:12px}body.embed .app{padding:10px 12px 7px;gap:8px}body.embed .masthead h1{font-size:14px}body.embed .masthead{padding-bottom:8px}body.embed .brand-mark{display:none}body.embed .snapshot strong{font-size:10px}body.embed .snapshot{font-size:8px}body.embed .stat{padding:6px 11px}body.embed .stat-value{font-size:22px}body.embed .stat-label{font-size:10px}body.embed .notice{font-size:10px;padding:5px 8px}body.embed .talent-card{padding:12px}body.embed .card-name{font-size:14px}body.embed .workspace-top{margin-bottom:5px}body.embed #search{padding-top:6px;padding-bottom:6px;font-size:11px}body.embed .search-wrap svg{top:9px}body.embed .panel-head p{font-size:9px}body.embed .card-bottom{font-size:9px}}
+    @media(max-width:390px){.cards{grid-template-columns:1fr}.masthead h1{font-size:13px}.snapshot strong{font-size:10px}.brand-mark{display:none}.workspace-title{font-size:11px}.search-wrap{width:165px}.intro h2{font-size:26px}.card-bottom{flex-direction:row}.action-top{flex-direction:row;align-items:center}.card-bottom span:last-child{display:inline}.action-text{min-height:0}.profile-fields{grid-template-columns:1fr}.profile-fields .wide{grid-column:auto}.flow{white-space:normal;flex-wrap:wrap}body.embed .masthead h1{font-size:13px}body.embed .workspace-title{font-size:10px}body.embed .search-wrap{width:153px}}
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+@media(max-height:500px){body.embed .app{gap:7px;padding:10px 14px}body.embed .masthead,body.embed .workspace-top,body.embed footer,body.embed .panel-head{display:none}body.embed .notice{padding:4px 9px;font-size:10px}body.embed .stat{padding:6px 12px}body.embed .stat-value{font-size:24px}body.embed .tabs{margin-bottom:5px;padding-bottom:5px}body.embed .card-role,body.embed .tags,body.embed .card-bottom{display:none}body.embed .talent-card{padding:12px}body.embed .card-top{margin-bottom:9px}body.embed .card-action{padding:8px 9px}body.embed .action-text{font-size:11px;min-height:0}body.embed .avatar{width:30px;height:30px}body.embed .card-name{font-size:14px}}
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="masthead">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">↗</span><h1>高招关系看板 · 演示版</h1></div>
+      <div class="snapshot">固定模拟快照<strong>2026.12.12</strong></div>
+    </header>
+    <section class="intro" aria-label="看板说明">
+      <div><div class="eyebrow">PEOPLE FIRST · RELATIONSHIPS OVER TIME</div><h2>把人记住，<em>把下一步接上。</em></h2><p>从分散的交流记录，到持续经营的人才关系。看见值得关注的人，也看见每一段关系下一步需要做什么。</p></div>
+      <div class="intro-note"><strong>人才档案 → 关系视图 → 下一步行动</strong>本地 Markdown 是底稿，看板让关注重点浮现。点击任意卡片，可查看模拟档案的字段结构。</div>
+    </section>
+    <p class="notice"><span class="notice-dot" aria-hidden="true"></span><span>全部为模拟数据，不代表真实人才或实际业绩</span></p>
+    <section class="stats" id="stats" aria-label="模拟人才库概览"></section>
+    <section class="workspace" aria-label="关系看板">
+      <div class="workspace-top">
+        <div class="workspace-title">我的关系视图<span>分类可交叉，不做简单加总</span></div>
+        <div class="search-wrap"><svg width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" stroke="currentColor" stroke-width="1.5"/><path d="m13 13 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><label for="search" class="sr-only">搜索模拟人才、公司或岗位</label><input id="search" type="search" placeholder="搜索人才、公司或岗位" autocomplete="off"></div>
+      </div>
+      <nav class="tabs" id="tabs" role="tablist" aria-label="人才分类"></nav>
+      <div class="cards-scroll" id="panel" role="tabpanel" tabindex="0" aria-labelledby="tab-star">
+        <div class="panel-head"><div><h3 id="view-title"></h3><p id="view-description"></p></div><span id="result-count" class="result-count" role="status" aria-live="polite"></span></div>
+        <div class="cards" id="cards"></div>
+        <div class="empty" id="empty"><strong>这个视图中暂时没有匹配结果</strong><p>试试「人才 01」或切换到「全部人才」。</p></div>
+      </div>
+    </section>
+    <aside class="explain"><div class="flow"><strong>本地 Markdown 档案</strong><span>→</span><strong>条件聚合的看板</strong><span>→</span><strong>人工判断与跟进</strong></div><div>本页仅演示结构 · 不连接 Obsidian · 不发送消息</div></aside>
+    <footer><span>全部为模拟数据 · 固定快照 2026-12-12 · 分类可交叉</span><span class="footer-right">RELATIONSHIP DEMO / 01</span></footer>
+  </main>
+  <dialog id="profile-dialog" aria-labelledby="profile-title" aria-describedby="profile-notice">
+    <div class="dialog-inner">
+      <div class="dialog-top"><span class="dialog-kicker">DEMO PROFILE / 模拟人才档案</span><button class="close-dialog" id="close-dialog" type="button" aria-label="关闭模拟档案">×</button></div>
+      <h2 class="dialog-title" id="profile-title"></h2><p class="dialog-subtitle" id="profile-subtitle"></p>
+      <p class="dialog-notice" id="profile-notice">全部字段均为模拟。此弹层仅表示 Obsidian 档案字段，不连接实际人才库。</p>
+      <dl class="profile-fields" id="profile-fields"></dl>
+      <section class="field-preview"><h4>Markdown 属性示意 · 非真实文件</h4><pre id="markdown-preview"></pre></section>
+      <p class="dialog-footnote">这些资料是为演示现场独立编写的虚构样本，不是实际人才信息的匿名化副本。所有日期、分类与行动均为模拟。</p>
+    </div>
+  </dialog>
+  <template id="card-template">
+    <button class="talent-card" type="button"><span class="card-top"><span class="identity"><span class="avatar" aria-hidden="true"></span><span><span class="card-name"></span><span class="card-company" style="display:block"></span></span></span><span class="card-arrow" aria-hidden="true">↗</span></span><span class="card-role"></span><span class="tags"></span><span class="card-action"><span class="action-top"><span>下一步行动</span><span class="action-date"></span></span><span class="action-text" style="display:block"></span></span><span class="card-bottom"><span class="last-contact"></span><span>查看模拟档案 ↗</span></span></button>
+  </template>
+  <script>
+    'use strict';
+    // Every record is generated solely for this demo. No external or local data is read.
+    const SNAPSHOT = '2026-12-12';
+    const STAR_IDS = [1, 2, 3, 4];
+    const DUE_IDS = [2, 5, 8, 13, 20, 25, 31];
+    const COLD_IDS = [6, 12, 18, 24, 30];
+    const CONNECTOR_IDS = [9, 18, 27];
+    const LONG_TERM_IDS = [1, 3, 6, 9, 12, 15, 18, 22, 24, 27, 30, 33];
+    const FIRST_IDS = [7, 14, 21, 28, 35, 36];
+    const ROLES = ['AI 产品负责人', '游戏技术负责人', '游戏制作人', 'AI 工具研发负责人', '研发管理', '游戏策划负责人', '技术美术负责人', '游戏美术负责人', 'AI 应用研究员'];
+    const COMPANIES = ['示例工作室 A', '示例工作室 B', '示例工作室 C', '示例工作室 D', '示例工作室 E', '示例工作室 F'];
+    const DIRECTIONS = ['AI 与游戏体验', '研发效率与工具', '新玩法与产品探索', '团队协作与组织建设', '内容生产与创作流程', '互动叙事与角色体验'];
+    const ACTIONS = ['准备一份公开行业资料，讨论可能的关注方向', '整理上次模拟交流的问题，准备下一次讨论', '补充作品研究笔记，形成更具体的交流提纲', '梳理对方关注的产品议题，准备一次同行交流', '回看模拟沟通记录，更新阶段性关系判断', '整理可分享的公开案例，确认是否有交流价值'];
+    const pad = number => String(number).padStart(2, '0');
+    const daysBetween = (from, to) => Math.floor((Date.parse(to + 'T00:00:00Z') - Date.parse(from + 'T00:00:00Z')) / 86400000);
+    const records = Array.from({length:36}, (_, index) => {
+      const id = index + 1;
+      const first = FIRST_IDS.includes(id);
+      return {
+        id, name:'人才 ' + pad(id), company:id === 23 ? '' : COMPANIES[index % COMPANIES.length],
+        role:id === 11 ? '' : ROLES[index % ROLES.length],
+        direction:DIRECTIONS[index % DIRECTIONS.length],
+        starMonth:STAR_IDS.includes(id) ? '2026-12' : null,
+        connector:CONNECTOR_IDS.includes(id), longTerm:LONG_TERM_IDS.includes(id),
+        contactState:first ? '待首次接触' : '已建立联系',
+        lastContact:first ? null : COLD_IDS.includes(id) ? '2026-08-' + pad(10 + index % 12) : '2026-11-' + pad(15 + index % 14),
+        nextAction:id === 34 ? '' : first ? '完成公开资料研究，准备有针对性的首次开场' : ACTIONS[index % ACTIONS.length],
+        nextActionDate:DUE_IDS.includes(id) ? '2026-12-' + pad(6 + DUE_IDS.indexOf(id)) : '2026-12-' + pad(15 + index % 12),
+        source:'模拟公开作品研究',
+        note:'演示记录：围绕「' + DIRECTIONS[index % DIRECTIONS.length] + '」整理了交流问题。具体经历与能力仍需在实际交流中核实。',
+        hypothesis:'演示假设：可能对「' + DIRECTIONS[index % DIRECTIONS.length] + '」有持续兴趣；这里只演示如何记录待验证判断。'
+      };
+    });
+    const isDue = record => Boolean(record.nextActionDate && record.nextActionDate <= SNAPSHOT);
+    const isCold = record => Boolean(record.lastContact && daysBetween(record.lastContact, SNAPSHOT) >= 90);
+    const missingFields = record => [['company', '公司'], ['role', '岗位'], ['nextAction', '下一步行动'], ['nextActionDate', '行动日期']].filter(([key]) => !record[key]).map(([, label]) => label);
+    const views = [
+      {id:'star', label:'本月 Star', title:'本月值得重点关注的人', description:'2026 年 12 月的模拟关注名单；Star 是关注标记，不是录用结论。', match:r => r.starMonth === SNAPSHOT.slice(0, 7)},
+      {id:'due', label:'行动到期', title:'把下一步行动接上', description:'行动日期不晚于 12 月 12 日；按最早到期的行动优先展示。', match:isDue},
+      {id:'cold', label:'久未联系', title:'值得重新回看的关系', description:'已有联系且至少 90 天未联系；是否再接触仍由人判断。', match:isCold},
+      {id:'connector', label:'关键链接人', title:'把行业视野连接起来', description:'模拟的关键链接人标记，可与其他分类交叉。', match:r => r.connector},
+      {id:'long-term', label:'长期关系', title:'为长期保留一份关注', description:'模拟的长期经营名单；不以当下是否有岗位作为唯一条件。', match:r => r.longTerm},
+      {id:'first', label:'待首次接触', title:'先准备，再建立联系', description:'没有联系记录的模拟人才；本演示不会自动发送任何消息。', match:r => r.contactState === '待首次接触'},
+      {id:'all', label:'全部人才', title:'每一段关系，都有自己的阶段', description:'36 条完全虚构的记录；分类可交叉，人数不可直接相加。', match:() => true}
+    ];
+    let activeView = 'star';
+    let openedFrom = null;
+    const $ = id => document.getElementById(id);
+    function el(tag, className, text) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text !== undefined) node.textContent = text;
+      return node;
+    }
+    function initStats() {
+      const stats = [
+        ['人才总数', records.length, '独立生成的演示记录', 'total'],
+        ['本月 Star', records.filter(views[0].match).length, '2026 年 12 月', 'star'],
+        ['下一步到期', records.filter(isDue).length, '截至固定快照日期', 'due'],
+        ['久未联系', records.filter(isCold).length, '至少 90 天未联系', 'cold'],
+        ['待首次接触', records.filter(views[5].match).length, '尚无联系记录', 'first'],
+        ['字段待补齐', records.filter(r => missingFields(r).length > 0).length, '公司 / 岗位 / 行动等', 'incomplete']
+      ];
+      for (const [label, value, note, id] of stats) {
+        const node = el('div', 'stat');
+        node.id = 'stat-' + id;
+        node.append(el('div', 'stat-label', label), el('div', 'stat-value', String(value)), el('div', 'stat-note', note));
+        $('stats').append(node);
+      }
+    }
+    function initTabs() {
+      for (const view of views) {
+        const button = el('button', 'tab');
+        button.id = 'tab-' + view.id;
+        button.type = 'button';
+        button.setAttribute('role', 'tab');
+        button.setAttribute('aria-controls', 'panel');
+        button.append(el('span', '', view.label), el('span', 'tab-count', String(records.filter(view.match).length)));
+        button.addEventListener('click', () => selectView(view.id));
+        button.addEventListener('keydown', event => {
+          const keys = ['ArrowRight', 'ArrowLeft', 'Home', 'End'];
+          if (!keys.includes(event.key)) return;
+          event.preventDefault();
+          const current = views.findIndex(item => item.id === view.id);
+          const next = event.key === 'Home' ? 0 : event.key === 'End' ? views.length - 1 : (current + (event.key === 'ArrowRight' ? 1 : -1) + views.length) % views.length;
+          selectView(views[next].id);
+          $('tab-' + views[next].id).focus();
+        });
+        $('tabs').append(button);
+      }
+    }
+    function selectView(id) {
+      if (!views.some(view => view.id === id)) return;
+      activeView = id;
+      for (const view of views) {
+        const tab = $('tab-' + view.id);
+        tab.setAttribute('aria-selected', String(view.id === id));
+        tab.tabIndex = view.id === id ? 0 : -1;
+      }
+      $('panel').setAttribute('aria-labelledby', 'tab-' + id);
+      $('panel').scrollTop = 0;
+      renderCards();
+    }
+    function getTags(record) {
+      const tags = [];
+      if (record.starMonth === '2026-12') tags.push(['star', '本月 Star']);
+      if (record.connector) tags.push(['connector', '关键链接人']);
+      if (record.longTerm) tags.push(['', '长期关系']);
+      if (record.contactState === '待首次接触') tags.push(['', '待首次接触']);
+      if (missingFields(record).length) tags.push(['', '字段待补齐']);
+      if (!tags.length) tags.push(['', '持续关注']);
+      return tags;
+    }
+    function renderCards() {
+      const view = views.find(item => item.id === activeView);
+      const query = $('search').value.trim().toLocaleLowerCase();
+      const matched = records.filter(view.match).filter(record => [record.name, record.company, record.role, record.direction, ...getTags(record).map(tag => tag[1])].join(' ').toLocaleLowerCase().includes(query));
+      if (view.id === 'due') matched.sort((a, b) => a.nextActionDate.localeCompare(b.nextActionDate));
+      if (view.id === 'cold') matched.sort((a, b) => a.lastContact.localeCompare(b.lastContact));
+      $('view-title').textContent = view.title;
+      $('view-description').textContent = view.description;
+      $('result-count').textContent = matched.length + ' 位 · 模拟';
+      const fragment = document.createDocumentFragment();
+      for (const record of matched) {
+        const card = $('card-template').content.firstElementChild.cloneNode(true);
+        card.id = 'talent-' + pad(record.id);
+        card.setAttribute('aria-label', '查看' + record.name + '的模拟档案');
+        card.querySelector('.avatar').textContent = pad(record.id);
+        card.querySelector('.card-name').textContent = record.name;
+        card.querySelector('.card-company').textContent = record.company || '公司待补齐';
+        card.querySelector('.card-role').textContent = record.role || '岗位待补齐';
+        for (const [kind, text] of getTags(record)) card.querySelector('.tags').append(el('span', 'tag ' + kind, text));
+        const date = card.querySelector('.action-date');
+        date.textContent = (isDue(record) ? '已到期 · ' : '') + record.nextActionDate.slice(5).replace('-', '/');
+        date.classList.toggle('due', isDue(record));
+        card.querySelector('.action-text').textContent = record.nextAction || '待补充：明确下一次行动';
+        card.querySelector('.last-contact').textContent = record.lastContact ? '最近联系 ' + record.lastContact.replaceAll('-', '.') : '尚无联系记录';
+        card.addEventListener('click', () => openProfile(record, card));
+        fragment.append(card);
+      }
+      $('cards').replaceChildren(fragment);
+      $('empty').style.display = matched.length ? 'none' : 'block';
+    }
+    function openProfile(record, card) {
+      openedFrom = card;
+      $('profile-title').textContent = record.name + ' · 演示';
+      $('profile-subtitle').textContent = (record.company || '公司待补齐') + ' / ' + (record.role || '岗位待补齐');
+      const fields = [
+        ['关注方向', record.direction],
+        ['关系阶段', record.contactState],
+        ['关系标记', getTags(record).map(tag => tag[1]).join(' · ')],
+        ['资料来源', record.source],
+        ['最近联系', record.lastContact || '尚无联系记录'],
+        ['下次行动日期', record.nextActionDate + (isDue(record) ? ' · 截至快照已到期' : '')],
+        ['下一步行动', record.nextAction || '待补充：明确下一次行动', 'wide highlight'],
+        ['沟通记录示意', record.contactState === '待首次接触' ? '尚未接触。演示仅保留前期研究记录，不虚构已经发生的沟通。' : record.note, 'wide'],
+        ['待验证判断', record.hypothesis, 'wide'],
+        ['字段完整性', missingFields(record).length ? '待补齐：' + missingFields(record).join('、') : '本演示要求的公司、岗位、下一步行动和日期均已填写', 'wide']
+      ];
+      const fragment = document.createDocumentFragment();
+      for (const [label, value, className] of fields) {
+        const field = el('div', className || '');
+        field.append(el('dt', '', label), el('dd', '', value));
+        fragment.append(field);
+      }
+      $('profile-fields').replaceChildren(fragment);
+      $('markdown-preview').textContent = [
+        '---', 'name: ' + record.name, 'current_company: ' + (record.company || '待补齐'),
+        'current_title: ' + (record.role || '待补齐'), 'star_month: ' + (record.starMonth || '无'),
+        'relation: ' + record.contactState, 'last_contact: ' + (record.lastContact || '无'),
+        'next_action_due: ' + record.nextActionDate, 'next_action: ' + (record.nextAction || '待补齐'),
+        'demo: true', '---'
+      ].join('\n');
+      $('profile-dialog').showModal();
+      $('profile-dialog').scrollTop = 0;
+      $('close-dialog').focus();
+    }
+    $('close-dialog').addEventListener('click', () => $('profile-dialog').close());
+    $('profile-dialog').addEventListener('click', event => {
+      if (event.target !== $('profile-dialog')) return;
+      const rect = $('profile-dialog').getBoundingClientRect();
+      if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) $('profile-dialog').close();
+    });
+    $('profile-dialog').addEventListener('close', () => { if (openedFrom && openedFrom.isConnected) openedFrom.focus(); });
+    $('search').addEventListener('input', renderCards);
+    let isEmbedded = new URLSearchParams(window.location.search).get('embed') === '1';
+    try { isEmbedded = isEmbedded || window.self !== window.top; } catch (_) { isEmbedded = true; }
+    document.body.classList.toggle('embed', isEmbedded);
+    initStats();
+    initTabs();
+    selectView('star');
+  </script>
+</body>
+</html>
