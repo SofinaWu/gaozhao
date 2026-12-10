@@ -67,6 +67,12 @@ py -3 scripts/build-gaozhao-handbook.py
 
 提交共创修改时，请一起提交修改后的 Skill 源文件与重新生成的完整版。脚本不需要 Obsidian 或个人目录配置。
 
+### 自动验证
+
+[Validate handbook](https://github.com/SofinaWu/gaozhao/actions/workflows/validate-handbook.yml) 在 Linux 上分别使用 Python 3.9、3.10、3.11、3.12、3.13、3.14 运行生成脚本，并检查生成结果是否与已提交的完整版一致。
+
+向 `main` 推送或提交 PR 时，只要改动涉及 `skills/`、生成脚本、完整版或该工作流，就会自动检查；也可在 Actions 页面点击 **Run workflow** 手动运行。脚本报错、漏更新完整版或新版本文件未提交都会导致检查失败。检查只报告结果，不会自动修改或提交文件。
+
 ## 说明
 
 - 内容已去公司化：不含具体公司、项目和人名，换一家公司也能用。

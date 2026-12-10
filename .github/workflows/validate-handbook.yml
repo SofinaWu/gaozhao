@@ -1,0 +1,59 @@
+name: Validate handbook
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'skills/**'
+      - 'scripts/build-gaozhao-handbook.py'
+      - '高招*-完整版.md'
+      - '.github/workflows/validate-handbook.yml'
+  pull_request:
+    paths:
+      - 'skills/**'
+      - 'scripts/build-gaozhao-handbook.py'
+      - '高招*-完整版.md'
+      - '.github/workflows/validate-handbook.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: handbook-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Python ${{ matrix.python-version }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ['3.9', '3.10', '3.11', '3.12', '3.13', '3.14']
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Generate handbook from outside the repository
+        working-directory: ${{ runner.temp }}
+        shell: bash
+        run: |
+          python --version
+          python "$GITHUB_WORKSPACE/scripts/build-gaozhao-handbook.py"
+      - name: Verify generated handbook is committed and up to date
+        shell: bash
+        run: |
+          changes=$(git status --porcelain --untracked-files=all -- ':(glob)高招*-完整版.md')
+          if [ -n "$changes" ]; then
+            printf '%s\n' "$changes"
+            git diff -- ':(glob)高招*-完整版.md'
+            echo '::error::完整版与 Skill 源文件不一致或新版本尚未提交。请运行 python3 scripts/build-gaozhao-handbook.py，并提交生成文件。'
+            exit 1
+          fi
