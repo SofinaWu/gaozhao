@@ -40,11 +40,28 @@
 
 ## 修改方法论后，生成完整版
 
-下载或克隆本仓库，安装 Python 3（无需额外依赖）。修改 `skills/` 下的源文件后，在仓库根目录运行：
+### 所需环境
+
+- **Python**：已验证 CPython 3.9–3.14，新安装建议使用 3.11–3.14。Python 2 不支持，其他版本尚未验证。
+- **依赖**：仅使用 Python 标准库，无需 `pip install`、虚拟环境、AI 账号或 API Key；生成过程不联网。
+- **文件**：下载或克隆完整仓库，保留 `scripts/` 和 `skills/` 的目录结构；源文件使用 UTF-8 编码，仓库目录需要有写入权限。
+- **验证范围**：在 macOS（Apple Silicon）上实测 Python 3.9.6、3.10.20、3.11.15、3.12.13、3.13.13、3.14.4，生成结果逐字节一致；中文与空格路径、从仓库外启动均已通过。Windows 和 Linux 尚未实机验证。
+
+### 运行命令
+
+修改 `skills/` 下的源文件后，在仓库根目录运行（macOS / Linux）：
 
 ```bash
 python3 scripts/build-gaozhao-handbook.py
 ```
+
+Windows 安装 Python 3 后，可使用 Python 启动器：
+
+```powershell
+py -3 scripts/build-gaozhao-handbook.py
+```
+
+可先用 `python3 --version`（Windows：`py -3 --version`）确认版本。从其他目录启动时，将脚本路径换成完整路径；路径含空格时加引号。
 
 脚本从 `skills/gaozhao/SKILL.md` 的标题读取版本号，合并主 Skill 与三个配套环节包，生成根目录的 `高招<版本>-完整版.md`（当前为 `高招2.0-完整版.md`）。同版本文件会更新，历史版本保留；请勿直接修改生成文件。
 
