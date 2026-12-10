@@ -45,7 +45,7 @@
 - **Python**：已验证 CPython 3.9–3.14，新安装建议使用 3.11–3.14。Python 2 不支持，其他版本尚未验证。
 - **依赖**：仅使用 Python 标准库，无需 `pip install`、虚拟环境、AI 账号或 API Key；生成过程不联网。
 - **文件**：下载或克隆完整仓库，保留 `scripts/` 和 `skills/` 的目录结构；源文件使用 UTF-8 编码，仓库目录需要有写入权限。
-- **验证范围**：在 macOS（Apple Silicon）上实测 Python 3.9.6、3.10.20、3.11.15、3.12.13、3.13.13、3.14.4，生成结果逐字节一致；中文与空格路径、从仓库外启动均已通过。Windows 和 Linux 尚未实机验证。
+- **验证范围**：在 macOS（Apple Silicon）上实测 Python 3.9.6、3.10.20、3.11.15、3.12.13、3.13.13、3.14.4，生成结果逐字节一致；中文与空格路径、从仓库外启动均已通过。Linux 的持续验证见下文，Windows 尚未实机验证。
 
 ### 运行命令
 
@@ -69,7 +69,7 @@ py -3 scripts/build-gaozhao-handbook.py
 
 ### 自动验证
 
-[Validate handbook](https://github.com/SofinaWu/gaozhao/actions/workflows/validate-handbook.yml) 在 Linux 上分别使用 Python 3.9、3.10、3.11、3.12、3.13、3.14 运行生成脚本，并检查生成结果是否与已提交的完整版一致。
+[Validate handbook](https://github.com/SofinaWu/gaozhao/actions/workflows/validate-handbook.yml) 在 Ubuntu 22.04 上分别使用 Python 3.9、3.10、3.11、3.12、3.13、3.14 运行生成脚本，并检查生成结果是否与已提交的完整版一致。固定系统版本是为了兼容 Python 3.9，避免 `ubuntu-latest` 升级后旧解释器无法安装。
 
 向 `main` 推送或提交 PR 时，只要改动涉及 `skills/`、生成脚本、完整版或该工作流，就会自动检查；也可在 Actions 页面点击 **Run workflow** 手动运行。脚本报错、漏更新完整版或新版本文件未提交都会导致检查失败。检查只报告结果，不会自动修改或提交文件。
 
