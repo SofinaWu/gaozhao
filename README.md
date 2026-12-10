@@ -1,5 +1,7 @@
 # 高招 · 2.0
 
+[![Python 3.9–3.14 CI](https://github.com/SofinaWu/gaozhao/actions/workflows/validate-handbook.yml/badge.svg?branch=main)](https://github.com/SofinaWu/gaozhao/actions/workflows/validate-handbook.yml?query=branch%3Amain)
+
 ## 全部文件导航
 
 **[打开 GitHub 文件链接清单](GitHub文件链接清单.md)**
