@@ -41,7 +41,7 @@
 .pack-bottom{display:grid;grid-template-columns:1fr 1.25fr;gap:20px;align-items:start;margin-top:4px}.pack-bottom .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .pack-bottom .line-callout{margin:0;font-size:16px}
 @media (max-width:900px){.why-grid,.pack-steps,.pack-bottom{grid-template-columns:1fr}.who-table{font-size:14px}.who-table td:first-child,.who-table td:last-child{white-space:normal}}
-.judgment-origins .card{display:flex;flex-direction:column;gap:14px}.judgment-origins h3{font-size:clamp(21px,2.1vw,29px);line-height:1.4}.judgment-origins p{font-size:clamp(17px,1.6vw,21px);line-height:1.65}.judgment-origins .origin-question{margin-top:auto;padding-top:8px}#s15 #packPrompt{font-size:clamp(16px,1.5vw,20px);line-height:1.65}#s15>[data-copy]{align-self:flex-start}@media(max-height:750px) and (min-width:901px){.judgment-origins .card{padding:20px;gap:10px}.judgment-origins h3{font-size:23px}.judgment-origins p{font-size:18px}}
+.judgment-origins .card{display:flex;flex-direction:column;gap:14px}.judgment-origins h3{font-size:clamp(21px,2.1vw,29px);line-height:1.4}.judgment-origins p{font-size:clamp(17px,1.6vw,21px);line-height:1.65}.judgment-origins .origin-question{margin-top:auto;padding-top:8px}#s14 #packPrompt{font-size:clamp(16px,1.5vw,20px);line-height:1.65}#s15>[data-copy]{align-self:flex-start}@media(max-height:750px) and (min-width:901px){.judgment-origins .card{padding:20px;gap:10px}.judgment-origins h3{font-size:23px}.judgment-origins p{font-size:18px}}
 .signal-dialogue .card{display:flex;flex-direction:column;gap:12px}.signal-dialogue .card p{margin-top:0}.signal-dialogue .card .small{font-size:14px;color:var(--muted)}
 </style>
 </head>
@@ -142,11 +142,17 @@
 <section class="slide" id="s13" data-title="AI 帮助整理，人负责判断与兑现" data-minutes="0.5" aria-labelledby="title13">
 <div class="eyebrow"><span class="num">13 / WORK TOGETHER</span><span>怎么把工具用在正确的位置</span></div><h2 id="title13">AI 帮助整理，<br><em>人负责判断与兑现。</em></h2>
 <div class="split-lists"><div class="split-col"><h3>让 AI 帮你</h3><ul><li>定位卡点，整理已知证据</li><li>提出假设，提醒还缺什么</li><li>准备提问、清单和模板</li></ul></div><div class="split-col"><h3>由你来做</h3><ul><li>确认岗位条件，核实事实</li><li>判断是否继续，亲自交流</li><li>用真实结果复盘自己的判断</li></ul></div></div>
-<p class="line-callout">候选人个人信息不进公共 AI 对话；<br class="hide-small">明确要求停止联系，就停止主动联系与跟进。</p>
 <aside class="notes"><p>高招 skill 不自动代聊，也不替人判断圈内口碑或话外之意。整理出来的假设，需要我用真实交流去核实。</p><p>动作走完不代表能力已经学会。真正的练习是：动手前写事实、假设、其他可能及验证办法；做完后问自己“我当时为什么这么判断”，请有经验的同事一起复盘。</p></aside>
 </section>
-<section class="slide" id="s14" data-title="每个 HR，都有自己的关键业务伙伴" data-minutes="1" aria-labelledby="title14">
-<div class="eyebrow"><span class="num">14 / WHO</span><span>从你已经了解的一位关键对接人开始</span></div><h2 id="title14">每个 HR，都有自己的<br><em>关键业务伙伴。</em></h2>
+<section class="slide" id="s14" data-title="你的思考，也能沉淀成 skill" data-minutes="1.5" aria-labelledby="title14">
+<div class="eyebrow"><span class="num">14 / YOUR SKILL</span><span>从自己真正关心的问题开始</span></div><h2 id="title14">你的思考，<br>也能<em>沉淀成 skill。</em></h2>
+<p class="lead">先找到一个你关心、也愿意持续思考的业务问题。</p>
+<div class="grid2 judgment-origins"><div class="card"><span class="step-label">你带来</span><h3>自己的问题与判断</h3><p>为什么关注它？你怎么看？<br>实践之后，哪些想法发生了变化？</p></div><div class="card"><span class="step-label">AI 帮助</span><h3>把思考梳理、表达出来</h3><p>追问没说清楚的地方，整理已有经验。<br>再用实际反馈，检查有没有遗漏或误解。</p></div></div>
+<p class="line-callout" id="packPrompt">我想梳理一个自己关心的业务问题。请先听我讲为什么关注它、有哪些想法和实际经历，帮我把思路说清楚；不清楚的地方问我，不替我补结论。</p><button class="tag no-print" data-copy="packPrompt">复制起手句</button>
+<aside class="notes"><p>不要求大家听完马上写出一套完整的方法论，更不把“写出判断点、配一个模板”讲成两件轻松的事。可以先从自己确实关心、思考过的一个业务问题开始。</p><p>好奇心让你持续关注，独立思考让你不只转述别人的说法。把实际经历、当时为什么这样想、后续反馈留下来，再让 AI 帮助追问和整理。哪些内容值得沉淀成方法，要在实践中继续检验。</p><p>这里讲的是起点与方向；具体怎样描述判断、选择记录字段、准备工作模板，留在配套材料里。模板服务于实际行动，不要求每个人现场都做出一张表，也不把 AI 整理得流畅当成方法已经成立。</p><p>分享给他人的材料仍要移除可识别的个人信息，明确哪些是事实、哪些只是自己的推测。</p></aside>
+</section>
+<section class="slide" id="s15" data-title="每个 HR，都有自己的关键业务伙伴" data-minutes="1" aria-labelledby="title15">
+<div class="eyebrow"><span class="num">15 / WHO</span><span>从你已经了解的一位关键对接人开始</span></div><h2 id="title15">每个 HR，都有自己的<br><em>关键业务伙伴。</em></h2>
 <table class="who-table"><thead><tr><th>你是</th><th>理解对方的意图或目标</th><th>可以交付的价值</th></tr></thead><tbody>
 <tr><td>招聘伙伴</td><td>用人方希望通过这个人，推进什么业务？</td><td>更清楚的画像、招聘动作、市场反馈</td></tr>
 <tr><td>HRBP</td><td>业务负责人正在应对什么变化？</td><td>人才或组织假设、外部交流</td></tr>
@@ -155,13 +161,6 @@
 </tbody></table>
 <p class="line-callout">理解业务 → 看见对方关心的问题 → 判断线索的价值 → <em>采取行动，带回反馈。</em></p>
 <aside class="notes"><p>每个人都有自己的 key stakeholder，也就是关键对接人或关键业务伙伴。各个级别都能找到这样的合作对象，并不需要先拥有直接对接老板的机会。</p><p>你了解他的业务，知道他大概的意图或目标，就可以拆解自己能交付的价值。刚才的案例里，对接人就是组织发展专家和 HRVP；招聘中发现的线索，转成了他们需要的信息输入。</p><p>表里是不同角色可以尝试的方向，不代表现有高招 skill 已经覆盖所有 HR 专业场景。大家可以复用提取判断的方法，再为自己的领域补充专业依据、适用条件和案例。</p></aside>
-</section>
-<section class="slide" id="s15" data-title="你的思考，也能沉淀成 skill" data-minutes="1.5" aria-labelledby="title15">
-<div class="eyebrow"><span class="num">15 / YOUR SKILL</span><span>从自己真正关心的问题开始</span></div><h2 id="title15">你的思考，<br>也能<em>沉淀成 skill。</em></h2>
-<p class="lead">先找到一个你关心、也愿意持续思考的业务问题。</p>
-<div class="grid2 judgment-origins"><div class="card"><span class="step-label">你带来</span><h3>自己的问题与判断</h3><p>为什么关注它？你怎么看？<br>实践之后，哪些想法发生了变化？</p></div><div class="card"><span class="step-label">AI 帮助</span><h3>把思考梳理、表达出来</h3><p>追问没说清楚的地方，整理已有经验。<br>再用实际反馈，检查有没有遗漏或误解。</p></div></div>
-<p class="line-callout" id="packPrompt">我想梳理一个自己关心的业务问题。请先听我讲为什么关注它、有哪些想法和实际经历，帮我把思路说清楚；不清楚的地方问我，不替我补结论。</p><button class="tag no-print" data-copy="packPrompt">复制起手句</button>
-<aside class="notes"><p>不要求大家听完马上写出一套完整的方法论，更不把“写出判断点、配一个模板”讲成两件轻松的事。可以先从自己确实关心、思考过的一个业务问题开始。</p><p>好奇心让你持续关注，独立思考让你不只转述别人的说法。把实际经历、当时为什么这样想、后续反馈留下来，再让 AI 帮助追问和整理。哪些内容值得沉淀成方法，要在实践中继续检验。</p><p>这里讲的是起点与方向；具体怎样描述判断、选择记录字段、准备工作模板，留在配套材料里。模板服务于实际行动，不要求每个人现场都做出一张表，也不把 AI 整理得流畅当成方法已经成立。</p><p>分享给他人的材料仍要移除可识别的个人信息，明确哪些是事实、哪些只是自己的推测。</p></aside>
 </section>
 <section class="slide" id="s16" data-title="带走一句话：模糊需求下的关键判断" data-minutes="0.5" aria-labelledby="title16">
 <div class="eyebrow"><span class="num">16 / TAKEAWAY</span><span>如果今天只带走一句话</span></div>
